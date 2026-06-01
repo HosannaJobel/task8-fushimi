@@ -122,7 +122,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const C = { green:"#2f7d52", greenSoft:"#7cb894", clay:"#b8743a", warmGray:"#b4ad9d", ink:"#23201a" };
+const C = { green:"#2f7d52", greenSoft:"#7cb894", clay:"#b8743a", warmGray:"#b4ad9d", ink:"#23201a",
+  outBuilding:"#e8e2d0",   // bangunan luar — terang agar menonjol di basemap gelap
+  wardLine:"#f4c95d" };     // batas wilayah — kuning cerah
 
 const map = L.map("map", { zoomControl:true, preferCanvas:true }).setView([34.93,135.76], 12);
 L.control.scale({imperial:false}).addTo(map);
@@ -138,7 +140,7 @@ const basemaps = {
   "Abu-abu terang (Esri)": esri("Canvas/World_Light_Gray_Base"),
   "Abu-abu gelap (Esri)": esri("Canvas/World_Dark_Gray_Base"),
 };
-osm.addTo(map);   // default
+basemaps["Abu-abu gelap (Esri)"].addTo(map);   // default
 L.control.layers(basemaps, null, { position:"topright", collapsed:true }).addTo(map);
 
 const canvasR = L.canvas({ padding:0.5 });
@@ -207,7 +209,7 @@ async function init(){
 
   try {
     const batas = await getJSON("data/batas.geojson");
-    layers.batas = L.geoJSON(batas,{ style:{color:C.ink, weight:2, fill:false, dashArray:"4 4"} }).addTo(map);
+    layers.batas = L.geoJSON(batas,{ style:{color:C.wardLine, weight:2.5, fill:false, dashArray:"5 4"} }).addTo(map);
     bounds.extend(layers.batas.getBounds());
   } catch(e){}
 
@@ -223,8 +225,8 @@ async function init(){
       renderer:canvasR,
       pointToLayer:(f,ll)=>L.circleMarker(ll,{
         radius:2.6, stroke:false,
-        fillColor: f.properties.d===1 ? C.green : C.warmGray,
-        fillOpacity: f.properties.d===1 ? 0.85 : 0.5
+        fillColor: f.properties.d===1 ? C.green : C.outBuilding,
+        fillOpacity: f.properties.d===1 ? 0.85 : 0.75
       })
     }).addTo(map);
   } catch(e){}
@@ -246,7 +248,7 @@ async function init(){
     ["bangunan","Bangunan (dalam/luar)", C.green],
     ["buffer","Zona buffer", C.green],
     ["rs","Rumah sakit", C.clay],
-    ["batas","Batas Fushimi-ku", C.ink],
+    ["batas","Batas Fushimi-ku", C.wardLine],
   ];
   document.getElementById("toggles").innerHTML = def.map(([k,t,c])=>`
     <label class="toggle"><input type="checkbox" data-k="${k}" checked>
