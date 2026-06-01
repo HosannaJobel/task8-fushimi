@@ -127,19 +127,18 @@ const C = { green:"#2f7d52", greenSoft:"#7cb894", clay:"#b8743a", warmGray:"#b4a
 const map = L.map("map", { zoomControl:true, preferCanvas:true }).setView([34.93,135.76], 12);
 L.control.scale({imperial:false}).addTo(map);
 
-const carto = (style) => L.tileLayer(
-  `https://{s}.basemap.cartocdn.com/${style}/{z}/{x}/{y}{r}.png`,
-  { attribution:'&copy; OpenStreetMap, &copy; CARTO', maxZoom:19, subdomains:"abcd" }
-);
 const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
   { attribution:'&copy; OpenStreetMap', maxZoom:19 });
+const esri = (svc, label) => L.tileLayer(
+  `https://server.arcgisonline.com/ArcGIS/rest/services/${svc}/MapServer/tile/{z}/{y}/{x}`,
+  { attribution:'Tiles &copy; Esri', maxZoom:19, maxNativeZoom:18 });
 const basemaps = {
   "OpenStreetMap": osm,
-  "Terang (Positron)": carto("light_all"),
-  "Voyager": carto("rastertiles/voyager"),
-  "Gelap (Dark Matter)": carto("dark_all"),
+  "Satelit (Esri)": esri("World_Imagery"),
+  "Abu-abu terang (Esri)": esri("Canvas/World_Light_Gray_Base"),
+  "Abu-abu gelap (Esri)": esri("Canvas/World_Dark_Gray_Base"),
 };
-osm.addTo(map);   // default — paling andal
+osm.addTo(map);   // default
 L.control.layers(basemaps, null, { position:"topright", collapsed:true }).addTo(map);
 
 const canvasR = L.canvas({ padding:0.5 });
