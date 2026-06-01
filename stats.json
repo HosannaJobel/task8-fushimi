@@ -1,0 +1,18 @@
+{
+  "wilayah": "Fushimi-ku, Kyoto",
+  "crs": "EPSG:32653",
+  "radius_final": 800,
+  "jumlah_rs": null,
+  "total": 84446,
+  "dalam": 60899,
+  "luar": 23547,
+  "persen": 72.1,
+  "radius_uji": [
+    { "radius": 500,  "dalam": 34083, "luar": 50363, "persen": 40.4 },
+    { "radius": 800,  "dalam": 60899, "luar": 23547, "persen": 72.1 },
+    { "radius": 1000, "dalam": 72526, "luar": 11920, "persen": 85.9 },
+    { "radius": 1500, "dalam": 81399, "luar": 3047,  "persen": 96.4 }
+  ],
+  "titik_ditampilkan": 0,
+  "catatan_sampel": "Angka contoh ini akan ditimpa oleh siapkan_data_web.py dengan data peta lengkap. Statistik dihitung dari seluruh bangunan; peta menampilkan sampel titik agar ringan."
+}

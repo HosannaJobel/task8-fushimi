@@ -1,0 +1,639 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-06-01T05:24:19Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "relation/20664374",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "武田総合病院",
+        "official_name": "医療法人医仁会武田総合病院",
+        "type": "multipolygon",
+        "wikidata": "Q30280088",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.8025329,
+          34.9389778
+        ]
+      },
+      "id": "relation/20664374"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/220326791",
+        "amenity": "hospital",
+        "building": "yes",
+        "building:levels": "4",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7457709,
+          34.9336127
+        ]
+      },
+      "id": "way/220326791"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/235294448",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "松寿会共和病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.8114888,
+          34.9554104
+        ]
+      },
+      "id": "way/235294448"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/427142021",
+        "amenity": "hospital",
+        "building": "yes",
+        "healthcare": "hospital",
+        "name": "藤田病院",
+        "source": "GSImaps/std",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7578208,
+          34.9315272
+        ]
+      },
+      "id": "way/427142021"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1034370624",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "京都久野病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "operator": "医療法人社団 育生会",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html",
+        "website": "https://www.kuno-hospital.or.jp/index.html",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7705945,
+          34.9709835
+        ]
+      },
+      "id": "way/1034370624"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1160331216",
+        "amenity": "hospital",
+        "name": "金井病院　ヘルスプロモーションセンター",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7159717,
+          34.9037275
+        ]
+      },
+      "id": "way/1160331216"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1172618406",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "弘仁会大島病院",
+        "name:ja": "弘仁会大島病院",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7715621,
+          34.9294919
+        ]
+      },
+      "id": "way/1172618406"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1241243522",
+        "amenity": "hospital",
+        "building": "yes",
+        "name": "蘇生会クリニック　サイバーナイフセンター",
+        "source": "microsoft/BuildingFootprints",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7461148,
+          34.9328969
+        ]
+      },
+      "id": "way/1241243522"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1251203798",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "京都市桃陽病院",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7886298,
+          34.9425598
+        ]
+      },
+      "id": "way/1251203798"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1275205663",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "稲荷山武田病院",
+        "operator": "武田病院グループ",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7724762,
+          34.9736559
+        ]
+      },
+      "id": "way/1275205663"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1290565857",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "京都南西病院",
+        "name:en": "Kyoto Nansei Hospital",
+        "name:ja": "京都南西病院",
+        "name:ja-Hira": "きょうとなんせいびょういん",
+        "name:ja-Latn": "Kyōto Nansei Byōin",
+        "operator": "仁風会",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7271602,
+          34.934035
+        ]
+      },
+      "id": "way/1290565857"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422959799",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "五木田病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.758608,
+          34.964479
+        ]
+      },
+      "id": "node/1422959799"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422961220",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "京都市桃陽病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7885366,
+          34.9425466
+        ]
+      },
+      "id": "node/1422961220"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422962302",
+        "amenity": "hospital",
+        "check_date": "2023-11-13",
+        "healthcare": "hospital",
+        "name": "医仁会武田総合病院",
+        "name:zh": "医仁会武田综合医院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html",
+        "wikidata": "Q55534382",
+        "wikipedia": "ja:武田総合病院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.802464,
+          34.938844
+        ]
+      },
+      "id": "node/1422962302"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422962682",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "国立病院機構京都医療センター",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html",
+        "wikidata": "Q11571569"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7744573,
+          34.9538736
+        ]
+      },
+      "id": "node/1422962682"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422965516",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "むかいじま病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.77404,
+          34.9210266
+        ]
+      },
+      "id": "node/1422965516"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422966199",
+        "amenity": "hospital",
+        "name": "介護医療院　洛和ヴィラ よつば",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html",
+        "url": "https://kaigo.rakuwa.or.jp/service/station/yotsuba/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7096129,
+          34.8973926
+        ]
+      },
+      "id": "node/1422966199"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422966298",
+        "KSJ2:ADS": "桃山町根来16",
+        "KSJ2:AdminArea": "京都府京都市伏見区",
+        "KSJ2:PubFacAdmin": "民間",
+        "amenity": "hospital",
+        "name": "桃仁会病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.781355,
+          34.931094
+        ]
+      },
+      "id": "node/1422966298"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422967130",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "清水会京都伏見しみず病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.759691,
+          34.943814
+        ]
+      },
+      "id": "node/1422967130"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422968147",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "伏見桃山総合病院",
+        "source": "GSImaps/std"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.758885,
+          34.931954
+        ]
+      },
+      "id": "node/1422968147"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422970632",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "第一岡本病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.764996,
+          34.942981
+        ]
+      },
+      "id": "node/1422970632"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422971897",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "蘇生会総合病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7454936,
+          34.9334597
+        ]
+      },
+      "id": "node/1422971897"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422972432",
+        "KSJ2:ADS": "醍醐高畑町30-15",
+        "KSJ2:AdminArea": "京都府京都市伏見区",
+        "KSJ2:PubFacAdmin": "民間",
+        "amenity": "hospital",
+        "name": "醍醐渡辺クリニック",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.8102068,
+          34.9498871
+        ]
+      },
+      "id": "node/1422972432"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422972438",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "醍醐病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.805881,
+          34.935705
+        ]
+      },
+      "id": "node/1422972438"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1422972557",
+        "addr:city": "京都市",
+        "addr:neighbourhood": "612-12",
+        "addr:postcode": "6130911",
+        "addr:province": "京都府",
+        "addr:quarter": "淀木津町",
+        "addr:suburb": "伏見区",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "金井病院",
+        "note": "National-Land Numerical Information (Public Facility) 2006, MLIT Japan",
+        "note:ja": "国土数値情報（公共施設データ）平成19年　国土交通省",
+        "operator": "医療法人社団淀さんせん会",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-P02-v2_0.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.715471,
+          34.903957
+        ]
+      },
+      "id": "node/1422972557"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1914798952",
+        "amenity": "hospital",
+        "name": "なごみの里病院",
+        "source": "Bing,2010-3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.812481,
+          34.9356601
+        ]
+      },
+      "id": "node/1914798952"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3074317733",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "大林医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.764101,
+          34.932539
+        ]
+      },
+      "id": "node/3074317733"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3145141129",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "太田整形外科"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.763391,
+          34.932531
+        ]
+      },
+      "id": "node/3145141129"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3152313661",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "西村医院"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.760285,
+          34.935426
+        ]
+      },
+      "id": "node/3152313661"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4432205057",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "加藤歯科医院",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7720962,
+          34.9223071
+        ]
+      },
+      "id": "node/4432205057"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4432205060",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "健幸会さいわい介護センター",
+        "source": "survey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.7712865,
+          34.922961
+        ]
+      },
+      "id": "node/4432205060"
+    }
+  ]
+}

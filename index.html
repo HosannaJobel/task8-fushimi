@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Analisis Buffer Rumah Sakit — Fushimi-ku, Kyoto</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ink:#23201a; --muted:#6b6457; --line:#e2dccd;
+    --cream:#f4f0e6; --panel:#fbf9f3;
+    --green:#2f7d52; --green-soft:#7cb894; --clay:#b8743a; --warm-gray:#a8a294;
+    --accent:#2f7d52;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:"Public Sans",sans-serif;color:var(--ink);background:var(--cream)}
+  #app{display:flex;height:100%;min-height:100vh}
+
+  /* ---------- Panel ---------- */
+  #panel{
+    width:380px;min-width:380px;height:100vh;overflow-y:auto;
+    background:var(--panel);border-right:1px solid var(--line);
+    padding:26px 24px 40px;
+  }
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--clay);margin:0 0 6px}
+  h1{font-family:"Fraunces",serif;font-weight:600;font-size:27px;line-height:1.12;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{font-size:13.5px;color:var(--muted);margin:0 0 22px;line-height:1.5}
+
+  .section-title{font-family:"Fraunces",serif;font-weight:600;font-size:15px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px}
+  .section-title::before{content:"";width:14px;height:2px;background:var(--clay);display:inline-block}
+
+  /* metric cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .card .label{font-size:11.5px;color:var(--muted);margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em}
+  .card .val{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:500;line-height:1}
+  .card.big{grid-column:1/-1;background:var(--green);border-color:var(--green)}
+  .card.big .label{color:#d6ecdd}
+  .card.big .val{color:#fff;font-size:30px}
+  .card .val small{font-size:12px;color:var(--muted);font-family:"Public Sans",sans-serif}
+
+  /* charts */
+  .chart-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .chart-box{position:relative;width:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* radius table */
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+  th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+  tr.pick td{background:#eef6f0;font-weight:600;color:var(--green)}
+  td.mono{font-family:"IBM Plex Mono",monospace}
+
+  /* layer toggles */
+  .toggle{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;
+    border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;user-select:none;font-size:14px}
+  .toggle input{accent-color:var(--green);width:16px;height:16px;cursor:pointer}
+  .toggle .sw{width:14px;height:14px;border-radius:4px;flex:none}
+
+  .note{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:16px;
+    padding-top:14px;border-top:1px dashed var(--line)}
+  .credit{font-size:11px;color:var(--muted);margin-top:18px;font-family:"IBM Plex Mono",monospace}
+
+  /* ---------- Map ---------- */
+  #map{flex:1;height:100vh}
+  .leaflet-container{background:#eae6da;font-family:"Public Sans",sans-serif}
+  .leaflet-popup-content{font-size:13px}
+
+  /* mobile */
+  @media(max-width:820px){
+    #app{flex-direction:column}
+    #panel{width:100%;min-width:0;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    #map{height:62vh}
+  }
+  .banner{display:none;background:#fbe9d9;border:1px solid #e6c19b;color:#8a4b1e;
+    padding:10px 12px;border-radius:10px;font-size:12.5px;margin-bottom:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <p class="eyebrow">Buffer Analysis II · KS-GIS</p>
+    <h1>Jangkauan Rumah Sakit di Fushimi-ku</h1>
+    <p class="sub">Analisis kedekatan bangunan terhadap rumah sakit dalam radius tertentu, Kyoto, Jepang.</p>
+
+    <div id="banner" class="banner"></div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="section-title">Komposisi bangunan</div>
+    <div class="chart-wrap">
+      <div class="chart-box" style="height:200px"><canvas id="pie" role="img" aria-label="Diagram lingkaran komposisi bangunan terjangkau dan tidak terjangkau"></canvas></div>
+      <div class="legend" id="pieLegend"></div>
+    </div>
+
+    <div class="section-title">Perbandingan radius</div>
+    <div class="chart-wrap">
+      <div class="chart-box" style="height:160px"><canvas id="bar" role="img" aria-label="Diagram batang persen bangunan terjangkau menurut radius"></canvas></div>
+      <table id="radiusTable"><thead><tr><th>Radius</th><th>Dalam</th><th>%</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="section-title">Layer peta</div>
+    <div id="toggles"></div>
+
+    <p class="note" id="note"></p>
+    <p class="credit" id="credit"></p>
+  </aside>
+
+  <div id="map"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const C = { green:"#2f7d52", greenSoft:"#7cb894", clay:"#b8743a", warmGray:"#b4ad9d", ink:"#23201a" };
+
+const map = L.map("map", { zoomControl:true, preferCanvas:true }).setView([34.93,135.76], 12);
+L.control.scale({imperial:false}).addTo(map);
+L.tileLayer("https://{s}.basemap.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{
+  attribution:'&copy; OpenStreetMap, &copy; CARTO', maxZoom:19, subdomains:"abcd"
+}).addTo(map);
+
+const canvasR = L.canvas({ padding:0.5 });
+const layers = {};   // name -> Leaflet layer
+
+async function getJSON(path){ const r = await fetch(path); if(!r.ok) throw new Error(path); return r.json(); }
+
+function fmt(n){ return (n===null||n===undefined) ? "—" : n.toLocaleString("id-ID"); }
+
+async function init(){
+  let stats;
+  try { stats = await getJSON("data/stats.json"); }
+  catch(e){
+    document.getElementById("banner").style.display="block";
+    document.getElementById("banner").textContent =
+      "Data belum ditemukan. Jalankan dulu siapkan_data_web.py untuk mengisi folder data/, lalu muat ulang. (Lihat README.)";
+    return;
+  }
+
+  // ---- Metric cards ----
+  document.getElementById("cards").innerHTML = `
+    <div class="card big"><p class="label">Terjangkau (radius ${stats.radius_final} m)</p>
+      <p class="val">${stats.persen}% <small>dari total</small></p></div>
+    <div class="card"><p class="label">Dalam buffer</p><p class="val">${fmt(stats.dalam)}</p></div>
+    <div class="card"><p class="label">Luar buffer</p><p class="val">${fmt(stats.luar)}</p></div>
+    <div class="card"><p class="label">Total bangunan</p><p class="val">${fmt(stats.total)}</p></div>
+    <div class="card"><p class="label">Rumah sakit</p><p class="val">${fmt(stats.jumlah_rs)}</p></div>`;
+
+  // ---- Pie ----
+  new Chart(document.getElementById("pie"),{
+    type:"doughnut",
+    data:{ labels:["Terjangkau","Tidak terjangkau"],
+      datasets:[{ data:[stats.dalam, stats.luar],
+        backgroundColor:[C.green, C.warmGray], borderColor:"#fff", borderWidth:2 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:"58%",
+      plugins:{ legend:{display:false} } }
+  });
+  document.getElementById("pieLegend").innerHTML =
+    `<span><i class="dot" style="background:${C.green}"></i>Terjangkau · ${stats.persen}%</span>
+     <span><i class="dot" style="background:${C.warmGray}"></i>Tidak · ${(100-stats.persen).toFixed(1)}%</span>`;
+
+  // ---- Radius bar + table ----
+  const ru = stats.radius_uji;
+  new Chart(document.getElementById("bar"),{
+    type:"bar",
+    data:{ labels:ru.map(r=>r.radius+" m"),
+      datasets:[{ data:ru.map(r=>r.persen),
+        backgroundColor:ru.map(r=>r.radius===stats.radius_final?C.green:C.greenSoft),
+        borderRadius:4, maxBarThickness:46 }]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{display:false},
+        tooltip:{ callbacks:{ label:c=>c.parsed.y+"% terjangkau" } } },
+      scales:{ y:{ beginAtZero:true, max:100, ticks:{ callback:v=>v+"%" } } } }
+  });
+  document.querySelector("#radiusTable tbody").innerHTML = ru.map(r=>`
+    <tr class="${r.radius===stats.radius_final?'pick':''}">
+      <td>${r.radius} m</td><td class="mono">${fmt(r.dalam)}</td><td class="mono">${r.persen}%</td></tr>`).join("");
+
+  // ---- Notes ----
+  document.getElementById("note").textContent = stats.catatan_sampel || "";
+  document.getElementById("credit").textContent =
+    `CRS ${stats.crs} · sumber: OpenStreetMap · Hosanna Jobel (1242002046)`;
+
+  // ---- Map layers ----
+  const bounds = L.latLngBounds([]);
+
+  try {
+    const batas = await getJSON("data/batas.geojson");
+    layers.batas = L.geoJSON(batas,{ style:{color:C.ink, weight:2, fill:false, dashArray:"4 4"} }).addTo(map);
+    bounds.extend(layers.batas.getBounds());
+  } catch(e){}
+
+  try {
+    const buffer = await getJSON("data/buffer.geojson");
+    layers.buffer = L.geoJSON(buffer,{ style:{color:C.green, weight:1.5, fillColor:C.green, fillOpacity:0.14} }).addTo(map);
+    bounds.extend(layers.buffer.getBounds());
+  } catch(e){}
+
+  try {
+    const bng = await getJSON("data/bangunan.geojson");
+    layers.bangunan = L.geoJSON(bng,{
+      renderer:canvasR,
+      pointToLayer:(f,ll)=>L.circleMarker(ll,{
+        radius:2.6, stroke:false,
+        fillColor: f.properties.d===1 ? C.green : C.warmGray,
+        fillOpacity: f.properties.d===1 ? 0.85 : 0.5
+      })
+    }).addTo(map);
+  } catch(e){}
+
+  try {
+    const rs = await getJSON("data/rs.geojson");
+    layers.rs = L.geoJSON(rs,{
+      pointToLayer:(f,ll)=>L.circleMarker(ll,{
+        radius:7, color:"#fff", weight:2, fillColor:C.clay, fillOpacity:1 }),
+      onEachFeature:(f,lyr)=>{ const n=f.properties&&f.properties.name; if(n) lyr.bindPopup(`<b>${n}</b>`); }
+    }).addTo(map);
+    bounds.extend(layers.rs.getBounds());
+  } catch(e){}
+
+  if(bounds.isValid()) map.fitBounds(bounds.pad(0.06));
+
+  // ---- Toggles + legend swatches ----
+  const def = [
+    ["bangunan","Bangunan (dalam/luar)", C.green],
+    ["buffer","Zona buffer", C.green],
+    ["rs","Rumah sakit", C.clay],
+    ["batas","Batas Fushimi-ku", C.ink],
+  ];
+  document.getElementById("toggles").innerHTML = def.map(([k,t,c])=>`
+    <label class="toggle"><input type="checkbox" data-k="${k}" checked>
+      <span class="sw" style="background:${c}"></span>${t}</label>`).join("");
+  document.querySelectorAll("#toggles input").forEach(cb=>{
+    cb.addEventListener("change",e=>{
+      const lyr = layers[e.target.dataset.k]; if(!lyr) return;
+      e.target.checked ? lyr.addTo(map) : map.removeLayer(lyr);
+    });
+  });
+}
+init();
+</script>
+</body>
+</html>

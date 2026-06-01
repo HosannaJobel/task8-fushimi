@@ -1,0 +1,38 @@
+{
+  "wilayah": "Fushimi-ku, Kyoto",
+  "crs": "EPSG:32653",
+  "radius_final": 800,
+  "jumlah_rs": 31,
+  "total": 84446,
+  "dalam": 60899,
+  "luar": 23547,
+  "persen": 72.1,
+  "radius_uji": [
+    {
+      "radius": 500,
+      "dalam": 34083,
+      "luar": 50363,
+      "persen": 40.4
+    },
+    {
+      "radius": 800,
+      "dalam": 60899,
+      "luar": 23547,
+      "persen": 72.1
+    },
+    {
+      "radius": 1000,
+      "dalam": 72526,
+      "luar": 11920,
+      "persen": 85.9
+    },
+    {
+      "radius": 1500,
+      "dalam": 81399,
+      "luar": 3047,
+      "persen": 96.4
+    }
+  ],
+  "titik_ditampilkan": 16000,
+  "catatan_sampel": "Statistik dihitung dari seluruh 84446 bangunan. Peta menampilkan sampel maks. 8000 titik per kelas agar ringan."
+}
