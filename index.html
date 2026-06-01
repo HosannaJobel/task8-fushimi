@@ -131,12 +131,15 @@ const carto = (style) => L.tileLayer(
   `https://{s}.basemap.cartocdn.com/${style}/{z}/{x}/{y}{r}.png`,
   { attribution:'&copy; OpenStreetMap, &copy; CARTO', maxZoom:19, subdomains:"abcd" }
 );
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  { attribution:'&copy; OpenStreetMap', maxZoom:19 });
 const basemaps = {
+  "OpenStreetMap": osm,
   "Terang (Positron)": carto("light_all"),
   "Voyager": carto("rastertiles/voyager"),
   "Gelap (Dark Matter)": carto("dark_all"),
 };
-basemaps["Terang (Positron)"].addTo(map);   // default
+osm.addTo(map);   // default — paling andal
 L.control.layers(basemaps, null, { position:"topright", collapsed:true }).addTo(map);
 
 const canvasR = L.canvas({ padding:0.5 });
