@@ -1,92 +1,137 @@
-# Dashboard Analisis Buffer — Fushimi-ku, Kyoto
+<div align="center">
 
-Peta interaktif untuk Task 8 (Buffer Analysis II): jangkauan rumah sakit terhadap
-bangunan di Fushimi-ku. Dibuat dengan **Leaflet** (peta) + **Chart.js** (statistik),
-disajikan sebagai situs statis yang bisa di-publish gratis di **Vercel**.
+# 🏥 Analisis Buffer Jangkauan Rumah Sakit
 
-Fitur (sesuai slide "Kreativitas Visual & Analitis di Python"):
-- Peta interaktif: zoom, pan, klik rumah sakit.
-- Layer on/off: buffer, bangunan, batas ward, rumah sakit.
-- Klasifikasi warna: bangunan **dalam** (hijau) vs **luar** (abu-abu) buffer.
-- Komposisi (pie) terjangkau vs tidak.
-- Perbandingan beberapa radius (grafik batang + tabel).
+### Fushimi-ku, Kota Kyoto, Jepang
+
+Dashboard peta interaktif yang menampilkan jangkauan layanan rumah sakit terhadap bangunan di Fushimi-ku menggunakan analisis *buffer*.
+Dibuat untuk **Task 8 — Buffer Analysis II**, mata kuliah Kapita Selekta Sistem Informasi (GIS).
+
+<br />
+
+![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?logo=leaflet&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-4.4-FF6384?logo=chartdotjs&logoColor=white)
+![GeoPandas](https://img.shields.io/badge/GeoPandas-Python-139C5A?logo=python&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)
+![CRS](https://img.shields.io/badge/CRS-EPSG%3A32653-2F7D52)
+
+**[🔗 Buka Dashboard Langsung »](https://task8-fushimi.vercel.app)**
+
+<br />
+
+<img src="preview.png" alt="Pratinjau peta jangkauan rumah sakit di Fushimi-ku" width="700" />
+
+</div>
 
 ---
 
-## 1. Siapkan data (sekali, di komputermu)
+## ✨ Fitur
 
-Letakkan file hasil OSM/analisis di folder yang sama dengan `siapkan_data_web.py`.
-Skrip otomatis mencari nama umum (`rumah_sakit.geojson` / `rs_utm.geojson`,
-`bangunan.geojson` / `bangunan_utm.geojson`, `fushimi_utm.geojson`). Lalu:
+- 🗺️ **Peta interaktif** — zoom, pan, dan klik titik rumah sakit untuk melihat info.
+- 🎛️ **Kontrol layer** — nyalakan/matikan zona buffer, bangunan, rumah sakit, dan batas ward.
+- 🌍 **Pilihan basemap** — OpenStreetMap, citra satelit, abu-abu terang & gelap (Esri).
+- 🟢 **Klasifikasi warna** — bangunan **dalam** (hijau) vs **luar** (abu-abu) jangkauan.
+- 📊 **Statistik visual** — komposisi terjangkau (diagram lingkaran) & perbandingan radius.
+
+---
+
+## 📊 Hasil Analisis
+
+Pada **radius 800 m** dari **31 rumah sakit**, dari total **84.446 bangunan**:
+
+| Indikator | Nilai |
+| :--- | :--- |
+| Bangunan terjangkau | **60.935 (72,2%)** |
+| Bangunan di luar jangkauan | 23.511 (27,8%) |
+
+**Perbandingan beberapa radius:**
+
+| Radius | Bangunan terjangkau | Persentase |
+| ---: | ---: | ---: |
+| 500 m | 34.083 | 40,4% |
+| **800 m** ✅ | **60.899** | **72,1%** |
+| 1.000 m | 72.526 | 85,9% |
+| 1.500 m | 81.399 | 96,4% |
+
+> Radius **800 m** dipilih karena berada dalam rentang ideal **40–80%**, memberikan kontras paling informatif antara area terlayani dan kurang terlayani (≈ 10 menit jalan kaki).
+
+---
+
+## 🧰 Teknologi
+
+| Bagian | Tools |
+| :--- | :--- |
+| Analisis spasial | QGIS, PyQGIS, GeoPandas, Shapely |
+| Pengambilan data | OpenStreetMap (osmnx, QuickOSM) |
+| Peta web | Leaflet |
+| Grafik | Chart.js |
+| Hosting | GitHub + Vercel |
+
+---
+
+## 🚀 Menjalankan Secara Lokal
+
+**1. Siapkan data web (dari hasil analisis)**
 
 ```bash
 conda activate gis
 python siapkan_data_web.py
 ```
 
-Skrip mengisi folder `data/` dengan: `stats.json`, `buffer.geojson`, `batas.geojson`,
-`rs.geojson`, `bangunan.geojson`.
+Skrip mengisi folder `data/` dengan file ringan: `stats.json`, `buffer.geojson`, `batas.geojson`, `rs.geojson`, dan `bangunan.geojson`.
 
-> Atur `RADIUS_FINAL`, `RADII_UJI`, dan `MAKS_TITIK_PER_KELAS` di bagian atas skrip
-> bila perlu. Statistik selalu dihitung dari **seluruh** bangunan; titik di peta
-> ditampilkan sebagai **sampel** agar ringan di browser.
-
-## 2. Tes di komputer (opsional tapi disarankan)
-
-Buka lewat server lokal (bukan klik dua kali — `fetch` butuh http):
+**2. Jalankan server lokal**
 
 ```bash
 python -m http.server 8000
-# buka http://localhost:8000 di browser
 ```
 
-## 3. Simpan ke GitHub
+Buka **http://localhost:8000** di browser.
 
-```bash
-git init
-git add .
-git commit -m "Dashboard buffer Fushimi-ku"
-git branch -M main
-git remote add origin https://github.com/USERNAME/task8-fushimi.git
-git push -u origin main
-```
+> ⚠️ Gunakan server lokal (bukan klik dua kali file `index.html`) karena peta memuat data lewat `fetch`.
 
-(Buat repo kosong dulu di github.com, lalu salin URL-nya ke perintah di atas.)
+**3. Publish (otomatis)**
 
-## 4. Publish ke Vercel
-
-1. Masuk ke https://vercel.com → login dengan akun GitHub.
-2. **Add New… → Project** → pilih repo `task8-fushimi` → **Import**.
-3. Framework Preset: **Other**. Build & Output Settings dibiarkan kosong
-   (ini situs statis, tidak perlu build). Root Directory: `./`.
-4. **Deploy**. Setelah selesai, kamu dapat URL publik
-   (mis. `https://task8-fushimi.vercel.app`) — itu yang dimasukkan ke slide.
-
-Setiap kali kamu `git push`, Vercel otomatis memperbarui situs.
+Repo ini terhubung ke Vercel — setiap `git push` ke `main` akan memperbarui situs secara otomatis.
 
 ---
 
-## Struktur file
+## 📁 Struktur Proyek
 
+```text
+.
+├─ index.html             # Dashboard peta interaktif
+├─ siapkan_data_web.py    # Ubah data analisis menjadi file web ringan
+├─ vercel.json            # Konfigurasi hosting statis
+├─ preview.png            # Gambar pratinjau (untuk README)
+└─ data/                  # Data ringan untuk peta
+   ├─ stats.json
+   ├─ buffer.geojson
+   ├─ batas.geojson
+   ├─ rs.geojson
+   └─ bangunan.geojson
 ```
-task8-web/
-├─ index.html              # dashboard (sudah jadi)
-├─ siapkan_data_web.py     # ubah data analisis -> file web ringan
-├─ vercel.json             # konfigurasi statis (opsional)
-├─ README.md
-└─ data/
-   ├─ stats.json           # angka (contoh ada; ditimpa skrip)
-   ├─ buffer.geojson       # dihasilkan skrip
-   ├─ batas.geojson        # dihasilkan skrip
-   ├─ rs.geojson           # dihasilkan skrip
-   └─ bangunan.geojson     # dihasilkan skrip
-```
 
-## Masalah umum
+> Statistik dihitung dari **seluruh** bangunan; titik pada peta ditampilkan sebagai **sampel** agar ringan di browser.
 
-| Gejala | Sebab | Solusi |
-|--------|-------|--------|
-| Peta kosong, charts tampil | file `data/*.geojson` belum dibuat | jalankan `siapkan_data_web.py` |
-| Buka file langsung → data tak muncul | `fetch` butuh http | pakai `python -m http.server` atau Vercel |
-| Peta lambat / berat | terlalu banyak titik | turunkan `MAKS_TITIK_PER_KELAS` |
-| Kartu "Rumah sakit" tampil "—" | `jumlah_rs` belum diisi | normal sebelum skrip; terisi otomatis setelah dijalankan |
+---
+
+## 🗂️ Sumber Data
+
+Seluruh data spasial (batas ward, rumah sakit, dan bangunan) berasal dari **OpenStreetMap**, diakses melalui **osmnx** dan **QuickOSM**. Batas Fushimi-ku diambil via osmnx karena GADM untuk Jepang hanya menyediakan batas hingga tingkat kota dan tidak memecahnya menjadi *ward*.
+
+Sistem referensi koordinat: **EPSG:32653 (WGS 84 / UTM zone 53N)**.
+
+---
+
+## 👤 Penulis
+
+**Hosanna Jobel** — 1242002046
+
+Kapita Selekta Sistem Informasi (GIS) · Dosen: Zakiul Fahmi Jailani, S.Kom, M.Sc
+
+---
+
+<div align="center">
+<sub>Data © OpenStreetMap contributors · Dibuat dengan Leaflet & Chart.js</sub>
+</div>
