@@ -126,9 +126,18 @@ const C = { green:"#2f7d52", greenSoft:"#7cb894", clay:"#b8743a", warmGray:"#b4a
 
 const map = L.map("map", { zoomControl:true, preferCanvas:true }).setView([34.93,135.76], 12);
 L.control.scale({imperial:false}).addTo(map);
-L.tileLayer("https://{s}.basemap.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{
-  attribution:'&copy; OpenStreetMap, &copy; CARTO', maxZoom:19, subdomains:"abcd"
-}).addTo(map);
+
+const carto = (style) => L.tileLayer(
+  `https://{s}.basemap.cartocdn.com/${style}/{z}/{x}/{y}{r}.png`,
+  { attribution:'&copy; OpenStreetMap, &copy; CARTO', maxZoom:19, subdomains:"abcd" }
+);
+const basemaps = {
+  "Terang (Positron)": carto("light_all"),
+  "Voyager": carto("rastertiles/voyager"),
+  "Gelap (Dark Matter)": carto("dark_all"),
+};
+basemaps["Terang (Positron)"].addTo(map);   // default
+L.control.layers(basemaps, null, { position:"topright", collapsed:true }).addTo(map);
 
 const canvasR = L.canvas({ padding:0.5 });
 const layers = {};   // name -> Leaflet layer
